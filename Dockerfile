@@ -1,10 +1,7 @@
-# astro-skill — slim image: Python + deps + the skill code. No Chromium, so it
-# builds fast and stays small enough for registry build limits (e.g. Glama).
-# All MCP tools work; generate_pdf_report should be called with
-# renderer="reportlab" here. For the Playwright/Chromium HTML renderer
-# (polished Devanagari shaping) build the full image instead:
-#
-#     docker build -f Dockerfile.full -t astro-skill .
+# astro-skill — slim image: Python + deps + the skill code. Builds fast and
+# stays small enough for registry build limits (e.g. Glama). All MCP tools
+# work out of the box; generate_pdf_report always uses the in-process
+# ReportLab renderer here.
 
 # 1. Base: a small official Python image (Debian slim). Pinned for reproducibility.
 FROM python:3.12-slim
@@ -19,8 +16,6 @@ WORKDIR /app
 
 # 4. Python dependencies. pyswisseph is a C extension, so install a compiler +
 #    Python headers to build it, then purge them so the image stays small.
-#    playwright is deliberately omitted — the code imports it lazily and only
-#    the html PDF renderer needs it (see Dockerfile.full).
 RUN apt-get update \
     && apt-get install -y --no-install-recommends build-essential python3-dev \
     && pip install --no-cache-dir \

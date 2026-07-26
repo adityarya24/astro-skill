@@ -25,15 +25,11 @@ Current capabilities:
 `services/astro_mcp/` wraps the same calculators as a generic stdio MCP server
 (11 tools) — see `services/astro_mcp/README.md`.
 
-## PDF Renderers
+## PDF Renderer
 
-- **HTML/Chromium** (default, `--renderer html`) — `astro/scripts/html_pdf_report.py`
-  composes self-contained HTML with print CSS and rasterises it through
-  Playwright/Chromium. Devanagari shaping is handled by the browser text engine.
-  Requires a one-time `python -m playwright install chromium`.
-- **ReportLab** (legacy, `--renderer reportlab`) — in-process ReportLab pipeline.
-  No browser dependency, lower-quality Devanagari shaping. Preserved so the
-  toolkit still produces usable PDFs where installing Chromium is not an option.
+- **ReportLab** (`--renderer reportlab`, the only supported renderer) —
+  in-process ReportLab pipeline, `astro/scripts/pdf_report.py`. No browser
+  dependency.
 
 ## Future Astrology Modules
 

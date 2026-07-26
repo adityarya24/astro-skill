@@ -50,9 +50,8 @@ Rules of thumb:
 - **What it owns:** product-shaped surfaces — for example a web panel or a chat
   bot — that compose the MCP tools into a specific workflow.
 - **What it does not own:** astrology calculation, schema, or persistence.
-- **Status:** `apps/pandit_web/` is a placeholder scaffold for one such
-  product. Other products can live here too; nothing else in the repo depends
-  on this folder.
+- **Status:** no products ship here yet. Nothing else in the repo depends on
+  this folder.
 
 ### Deployment — `docs/deploy.md`
 

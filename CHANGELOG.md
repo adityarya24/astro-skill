@@ -6,6 +6,32 @@ and this project aims to follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-07-26
+
+Open-core split: this repository is now the **lite** deterministic engine.
+The premium report tier (grounded LLM synthesis, honest per-house/life-area
+scoring, and the `pandit_v1` Hindi janma-patrika HTML/Chromium renderer) has
+moved to a private repository and is no longer part of this distribution.
+
+### Removed
+- `astro/scripts/html_pdf_report.py` (the `pandit_v1` HTML/Chromium renderer),
+  `astro/scripts/scoring.py`, and `astro/scripts/synthesis.py`, plus their
+  tests.
+- The `apps/pandit_web/` placeholder scaffold.
+- The `playwright`/Chromium PDF pipeline. `astro/scripts/pdf_report.py` now
+  supports only `renderer="reportlab"` / `template="standard"` — the
+  factual cover, Lagna/Navamsa charts, planet table, dasha timeline, and
+  Panchang section.
+- `generate_pdf_report` / `generate_report_json` MCP tools no longer accept
+  `synthesis` or `template="pandit_v1"`; they produce factual output only.
+  The engine tools (`calculate_kundali`, `calculate_dasha`, `calculate_gochar`,
+  `calculate_compatibility`, `calculate_panchang`) and the client-profile
+  tools (`save_client_profile`, `find_client_profile`, `list_client_reports`)
+  are unchanged.
+
+### Changed
+- Package and MCP server version set to **2.0.0** to mark this breaking split.
+
 ## [1.1.1] - 2026-07-21
 
 ### Added

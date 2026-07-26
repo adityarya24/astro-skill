@@ -19,7 +19,6 @@ def test_architecture_manifest_keeps_skill_and_product_boundaries():
 
     assert component_paths["astro_skill"] == "astro"
     assert component_paths["astro_mcp"] == "services/astro_mcp"
-    assert component_paths["pandit_web"] == "apps/pandit_web"
     assert "client-facing public bot" in manifest["non_goals"]
 
 

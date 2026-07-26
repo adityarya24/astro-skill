@@ -25,7 +25,7 @@ from mcp.server.stdio import stdio_server
 from .tools import TOOLS
 
 SERVER_NAME = "astro-mcp"
-SERVER_VERSION = "1.1.1"
+SERVER_VERSION = "2.0.0"
 
 
 def list_tool_names() -> list[str]:
@@ -112,11 +112,6 @@ _GOCHAR_PROPERTY = {
 _GOCHAR_NARRATIVE_PROPERTY = {
     "type": ["object", "null"],
     "description": "Optional gochar narrative JSON from build_antardasha_gochar_narrative. If missing, it will be computed automatically.",
-}
-
-_SYNTHESIS_PROPERTY = {
-    "type": ["object", "boolean", "null"],
-    "description": "Optional synthesis JSON from synthesize_bilingual, or True to generate it. If missing, it will be computed automatically.",
 }
 
 _LANGUAGE_PROPERTY = {
@@ -341,7 +336,6 @@ TOOL_DEFINITIONS: list[types.Tool] = [
                 "panchang": _PANCHANG_PROPERTY,
                 "gochar": _GOCHAR_PROPERTY,
                 "gochar_narrative": _GOCHAR_NARRATIVE_PROPERTY,
-                "synthesis": _SYNTHESIS_PROPERTY,
                 "language": _LANGUAGE_PROPERTY,
                 "client_id": _CLIENT_ID_PROPERTY,
                 "client_name": _CLIENT_NAME_PROPERTY,
@@ -357,13 +351,10 @@ TOOL_DEFINITIONS: list[types.Tool] = [
         name="generate_pdf_report",
         title="Generate PDF Report",
         description=(
-            "Render a client-facing PDF report (cover, Lagna/Chandra/Navamsa "
-            "charts, planet table, dasha timeline) from a kundali plus optional "
-            "sections. renderer='html' (default) uses Chromium via Playwright "
-            "for polished Devanagari shaping; renderer='reportlab' is a "
-            "pure-Python backend for environments without Chromium (such as "
-            "the default Docker image). Returns the report record with the "
-            "path of the written PDF."
+            "Render a client-facing PDF report (cover, Lagna/Navamsa charts, "
+            "planet table, dasha timeline) from a kundali plus optional "
+            "sections, using the in-process ReportLab renderer. Returns the "
+            "report record with the path of the written PDF."
         ),
         inputSchema={
             "type": "object",
@@ -372,8 +363,6 @@ TOOL_DEFINITIONS: list[types.Tool] = [
                 "dasha": _DASHA_PROPERTY,
                 "panchang": _PANCHANG_PROPERTY,
                 "gochar": _GOCHAR_PROPERTY,
-                "gochar_narrative": _GOCHAR_NARRATIVE_PROPERTY,
-                "synthesis": _SYNTHESIS_PROPERTY,
                 "language": _LANGUAGE_PROPERTY,
                 "client_id": _CLIENT_ID_PROPERTY,
                 "client_name": _CLIENT_NAME_PROPERTY,
@@ -389,21 +378,15 @@ TOOL_DEFINITIONS: list[types.Tool] = [
                 "db_path": _REPORT_DB_PATH_PROPERTY,
                 "renderer": {
                     "type": "string",
-                    "enum": ["html", "reportlab"],
-                    "default": "html",
-                    "description": (
-                        "'html' renders via Chromium/Playwright (best Devanagari "
-                        "shaping); 'reportlab' needs no browser."
-                    ),
+                    "enum": ["reportlab"],
+                    "default": "reportlab",
+                    "description": "PDF rendering backend. Only the pure-Python ReportLab renderer is supported.",
                 },
                 "template": {
                     "type": "string",
-                    "enum": ["standard", "pandit_v1"],
+                    "enum": ["standard"],
                     "default": "standard",
-                    "description": (
-                        "'standard' report, or 'pandit_v1' — the premium Hindi "
-                        "janma-patrika layout (requires renderer='html')."
-                    ),
+                    "description": "PDF layout. Only the standard factual report template is supported.",
                 },
             },
             "required": ["kundali"],

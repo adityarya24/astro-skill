@@ -10,7 +10,6 @@ kundali, dasha, panchang, and yoga calculations with JSON and Hindi/English PDF
 reports — reusable by any agent or MCP-compatible client.
 
 <p align="center">
-  <img src="docs/images/sample-cover-hi.png" alt="Hindi PDF report cover" width="330">
   <img src="docs/images/sample-lagna-chart.png" alt="North Indian lagna kundali chart" width="330">
 </p>
 <p align="center">
@@ -24,7 +23,7 @@ The repo is split so each layer can be reused on its own:
   the scripts directly from Python.
 - **`services/astro_mcp/`** — a generic stdio MCP server exposing the same
   calculations plus SQLite storage as 11 stable tools.
-- **`apps/`** — optional products built on top (e.g. a web panel scaffold).
+- **`apps/`** — optional products built on top of the MCP server.
 - **`docs/`** — architecture, roadmap, deployment, and operations docs.
 
 ## Features
@@ -46,10 +45,6 @@ The repo is split so each layer can be reused on its own:
   recomputation.
 - **Remedies data** — per-planet mantra/gemstone/fasting/daan/ritual reference
   (Hindi + English) with prioritization by planetary weakness and running dasha.
-- **Optional LLM synthesis** — provider-pluggable prose layer (executive
-  summary, per-house analysis, dasha deep-dive, life-area forecasts, remedies)
-  generated strictly from the computed chart JSON; the pipeline degrades
-  gracefully to a factual report when no provider is configured.
 - **Navamsa (D9)** divisional chart in both JSON and the PDF report.
 - **Vimshottari dasha** — mahadasha + antardasha timeline with correct
   birth-balance handling (the sub-period actually running at birth, not a fresh
@@ -60,10 +55,9 @@ The repo is split so each layer can be reused on its own:
 - **High precision** — bundled Swiss Ephemeris `.se1` data (SWIEPH) with an
   automatic Moshier fallback; each output records the tier used in
   `calculation.ephemeris`.
-- **Reports** — structured JSON, and PDF via a preferred HTML/Chromium renderer
-  (polished Devanagari) or a legacy in-process ReportLab fallback. Hindi/English,
-  with a bundled Noto Sans Devanagari font. The HTML renderer also supports a
-  `pandit_v1` premium template for pitch-ready operator reports.
+- **Reports** — structured JSON, and a factual PDF (birth summary, Lagna/Navamsa
+  charts, planet table, dasha timeline, Panchang) via the in-process ReportLab
+  renderer. Hindi/English, with a bundled Noto Sans Devanagari font.
 - **MCP server** — 11 tools over stdio, with SQLite-backed client/report storage,
   input validation, and traversal-safe report filenames.
 
@@ -71,9 +65,6 @@ The repo is split so each layer can be reused on its own:
 
 ```bash
 pip install astro-skill
-
-# Optional: Chromium for the preferred HTML PDF renderer
-python -m playwright install chromium
 
 # Run the stdio MCP server
 astro-mcp
@@ -91,34 +82,13 @@ python -m venv .venv && . .venv/bin/activate    # Windows: .\.venv\Scripts\Activ
 python -m pip install --upgrade pip
 pip install -e ".[dev]"
 
-# Optional: Chromium for the preferred HTML PDF renderer
-python -m playwright install chromium
-
 # Checks
 python -m pytest -q
 python -m ruff check astro services scripts
 ```
 
-All tests pass; the HTML/Chromium PDF render test skips automatically until
-Chromium is installed. For OS-specific venv details and MCP client config
+All tests pass. For OS-specific venv details and MCP client config
 examples, see [`docs/operations/install-smoke.md`](docs/operations/install-smoke.md).
-
-## LLM synthesis (optional)
-
-The premium report sections can carry LLM-written prose (bilingual hi/en),
-generated strictly from the computed chart JSON — prompts forbid inventing any
-placement, yoga, or date. Configure via environment variables:
-
-| Env var | Default | Meaning |
-| --- | --- | --- |
-| `ASTRO_LLM_PROVIDER` | `gemini` | `gemini`, `openai` (OpenAI-compatible), or `cli` |
-| `ASTRO_LLM_API_KEY` | *(empty)* | API key for the chosen provider |
-| `ASTRO_LLM_MODEL` | provider default | Model name |
-| `ASTRO_LLM_CLI_ARGS` | — | For `cli` provider: JSON argv with a `{prompt}` token |
-
-With no key configured, every section falls back to a compact factual digest —
-the pipeline never fails because a provider is down. Calls have timeouts and
-log provider failures to stderr.
 
 ## MCP server
 
@@ -155,24 +125,17 @@ python astro/scripts/kundali_calculator.py --dob 26/12/2019 --tob 09:15 \
 python astro/scripts/panchang_calculator.py --date 2026-05-21 \
   --place Delhi --lat 28.6139 --lon 77.209 --timezone Asia/Kolkata --json
 
-# Hindi PDF (default HTML/Chromium renderer; add --renderer reportlab for the
-# no-browser fallback)
+# Hindi PDF (in-process ReportLab renderer)
 python astro/scripts/pdf_report.py --kundali-json chart.json --dasha-json dasha.json \
   --panchang-json panchang.json --output report.pdf --language hi
-
-# Pandit-style report
-python astro/scripts/pdf_report.py --kundali-json chart.json --dasha-json dasha.json \
-  --panchang-json panchang.json --output pandit-v1.pdf --language hi \
-  --template pandit_v1 --client-name "Client Name"
 ```
 
 ## Deployment
 
-Run it as a Docker MCP server or straight from Python. The default `Dockerfile`
-builds a slim image (Python, dependencies, Devanagari font, ephemeris data);
-`Dockerfile.full` adds Chromium for the HTML PDF renderer. See
-[`docs/deploy.md`](docs/deploy.md) for build, run, smoke-test, and MCP-client
-wiring instructions.
+Run it as a Docker MCP server or straight from Python. The `Dockerfile`
+builds a slim image (Python, dependencies, Devanagari font, ephemeris data).
+See [`docs/deploy.md`](docs/deploy.md) for build, run, smoke-test, and
+MCP-client wiring instructions.
 
 ## Documentation
 
@@ -187,14 +150,13 @@ wiring instructions.
 
 - Positions use the bundled high-precision Swiss Ephemeris (SWIEPH) out of the
   box, not the lower-precision Moshier fallback.
-- The default PDF path is HTML/Chromium for production Hindi rendering; ReportLab
-  stays as a no-browser fallback.
+- PDF rendering uses the in-process ReportLab backend — no browser dependency.
 - Generated runtime data lives under an ignored `data/` directory (or a
   caller-provided output directory).
 - MCP tools validate their JSON schemas and keep generated filenames detached
   from caller-controlled identifiers.
-- GitHub Actions runs install, Chromium setup, tests, ruff, and skill validation
-  on push and pull requests.
+- GitHub Actions runs install, tests, ruff, and skill validation on push and
+  pull requests.
 
 ## Safety boundaries
 

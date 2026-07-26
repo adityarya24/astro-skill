@@ -16,7 +16,6 @@ REQUIRED_FILES = [
     "scripts/panchang_calculator.py",
     "scripts/report_generator.py",
     "scripts/pdf_report.py",
-    "scripts/html_pdf_report.py",
     "data/graha_data.json",
     "data/nakshatra_db.json",
     "config/defaults.json",

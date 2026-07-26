@@ -26,17 +26,6 @@
       ]
     },
     {
-      "id": "pandit_web",
-      "path": "apps/pandit_web",
-      "kind": "future_web_app",
-      "owns": [
-        "optional browser panel",
-        "client search UI",
-        "report history review",
-        "manual admin controls"
-      ]
-    },
-    {
       "id": "deployment",
       "path": "docs/deploy.md",
       "kind": "deployment_notes",

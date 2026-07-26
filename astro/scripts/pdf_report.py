@@ -682,9 +682,10 @@ def build_planet_rows(kundali: dict, language: str) -> list[list[str]]:
     return rows
 
 
-DEFAULT_RENDERER = "html"
-LEGACY_RENDERER = "reportlab"
-SUPPORTED_RENDERERS = (DEFAULT_RENDERER, LEGACY_RENDERER)
+DEFAULT_RENDERER = "reportlab"
+SUPPORTED_RENDERERS = (DEFAULT_RENDERER,)
+DEFAULT_TEMPLATE = "standard"
+SUPPORTED_TEMPLATES = (DEFAULT_TEMPLATE,)
 
 
 def build_pdf_report(
@@ -692,47 +693,22 @@ def build_pdf_report(
     *,
     dasha: dict | None = None,
     panchang: dict | None = None,
-    gochar: dict | None = None,
-    gochar_narrative: dict | None = None,
     output_path: Path,
     language: str = "hin",
     renderer: str = DEFAULT_RENDERER,
     client_name: str | None = None,
     brand: str = "",
-    template: str = "standard",
-    synthesis: dict | None = None,
+    template: str = DEFAULT_TEMPLATE,
 ) -> Path:
-    """Build a PDF astrology report.
-
-    ``renderer="html"`` (default) uses the HTML/Chromium pipeline in
-    :mod:`html_pdf_report` for polished Devanagari shaping. ``"reportlab"``
-    keeps the legacy in-process ReportLab path as a fallback when Chromium is
-    not installed.
-    """
+    """Build a PDF astrology report using the in-process ReportLab renderer."""
     if renderer not in SUPPORTED_RENDERERS:
         raise ValueError(
             f"Unknown renderer {renderer!r}. Supported: {SUPPORTED_RENDERERS}"
         )
-    if renderer == DEFAULT_RENDERER:
-        try:
-            from .html_pdf_report import build_html_pdf_report
-        except ImportError:  # pragma: no cover - direct script execution path.
-            from html_pdf_report import build_html_pdf_report
-        return build_html_pdf_report(
-            kundali,
-            dasha=dasha,
-            panchang=panchang,
-            gochar=gochar,
-            gochar_narrative=gochar_narrative,
-            output_path=output_path,
-            language=language,
-            client_name=client_name,
-            brand=brand,
-            template=template,
-            synthesis=synthesis,
+    if template not in SUPPORTED_TEMPLATES:
+        raise ValueError(
+            f"Unknown template {template!r}. Supported: {SUPPORTED_TEMPLATES}"
         )
-    if template != "standard":
-        raise ValueError("template='pandit_v1' requires renderer='html'")
     return _build_reportlab_pdf_report(
         kundali,
         dasha=dasha,
@@ -947,7 +923,6 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--kundali-json", required=True, help="Path to kundali JSON")
     parser.add_argument("--dasha-json", help="Optional path to dasha JSON")
     parser.add_argument("--panchang-json", help="Optional path to panchang JSON")
-    parser.add_argument("--gochar-json", help="Optional path to gochar JSON")
     parser.add_argument("--output", required=True, help="Output PDF path")
     parser.add_argument("--language", choices=["hin", "hi", "en"], default="hin")
     parser.add_argument("--client-name", help="Client/native name shown on the cover page")
@@ -956,15 +931,12 @@ def build_parser() -> argparse.ArgumentParser:
         default="",
         help="Optional white-label footer text; empty keeps the neutral footer",
     )
-    parser.add_argument("--template", choices=["standard", "pandit_v1"], default="standard")
+    parser.add_argument("--template", choices=list(SUPPORTED_TEMPLATES), default=DEFAULT_TEMPLATE)
     parser.add_argument(
         "--renderer",
         choices=list(SUPPORTED_RENDERERS),
         default=DEFAULT_RENDERER,
-        help=(
-            "Rendering backend. 'html' uses Chromium via Playwright (preferred for "
-            "Devanagari polish); 'reportlab' keeps the legacy in-process renderer."
-        ),
+        help="Rendering backend. 'reportlab' is the in-process, no-browser renderer.",
     )
     return parser
 
@@ -975,7 +947,6 @@ def main(argv: list[str] | None = None) -> int:
         load_json(Path(args.kundali_json)),
         dasha=load_json(Path(args.dasha_json)) if args.dasha_json else None,
         panchang=load_json(Path(args.panchang_json)) if args.panchang_json else None,
-        gochar=load_json(Path(args.gochar_json)) if args.gochar_json else None,
         output_path=Path(args.output),
         language=args.language,
         renderer=args.renderer,

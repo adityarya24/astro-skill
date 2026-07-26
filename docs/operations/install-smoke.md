@@ -38,27 +38,8 @@ python -m pip install --upgrade pip
 pip install -e ".[dev]"
 ```
 
-`.[dev]` installs the runtime deps (`mcp`, `playwright`, `pyswisseph`,
-`reportlab`, …) plus the dev extras (`pytest`, `pytest-asyncio`, `pypdf`,
-`pyyaml`, `ruff`).
-
-### Optional: Chromium for the HTML PDF renderer
-
-`generate_pdf_report` defaults to `renderer="html"`, which uses Playwright
-to drive Chromium. The Python package is installed by the step above, but
-the browser binary is a separate one-time install:
-
-```powershell
-.\.venv\Scripts\python.exe -m playwright install chromium
-```
-
-```bash
-./.venv/bin/python -m playwright install chromium
-```
-
-If you skip this, PDF generation works only with `renderer="reportlab"`
-(legacy in-process backend); the HTML test in `test_pdf_report.py` is
-skipped automatically until Chromium is present.
+`.[dev]` installs the runtime deps (`mcp`, `pyswisseph`, `reportlab`, …)
+plus the dev extras (`pytest`, `pytest-asyncio`, `pypdf`, `pyyaml`, `ruff`).
 
 ## 2. Run The Test Suite
 
@@ -70,10 +51,7 @@ skipped automatically until Chromium is present.
 ./.venv/bin/python -m pytest -q
 ```
 
-Expect all tests to pass, with the HTML/Chromium PDF render test skipped until
-Chromium is installed — it activates after
-`python -m playwright install chromium`.
-The suite includes real MCP stdio smoke coverage
+Expect all tests to pass. The suite includes real MCP stdio smoke coverage
 (`astro/tests/test_astro_mcp_server.py`) that spawns the server in a
 subprocess and round-trips through the SDK, plus the user-facing smoke script
 test (`astro/tests/test_smoke_mcp_script.py`).
@@ -250,9 +228,3 @@ keep data outside the repo checkout.
   started. Run the smoke script (`scripts/smoke_mcp_client.py`); if that
   PASSes, the issue is in the client config (most often `cwd` or
   `command` path).
-- **HTML PDF generation says Chromium is missing** — run
-  `python -m playwright install chromium` in the project virtualenv, or pass
-  `renderer="reportlab"` for the legacy no-browser fallback.
-- **ReportLab Hindi output looks poorly shaped** — use the default
-  HTML/Chromium renderer for production Hindi PDFs. ReportLab is kept only as
-  a low-dependency fallback.

@@ -7,7 +7,6 @@ SCRIPT_DIR = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPT_DIR))
 
 from avakahada import compute_avakahada  # noqa: E402
-from html_pdf_report import _chandra_houses  # noqa: E402
 from kundali_calculator import BirthInput, calculate_kundali  # noqa: E402
 
 
@@ -52,20 +51,3 @@ def test_avakahada_ishta_and_dinamaan_from_sunrise_sunset():
     # 09:15 - 07:12 = 2h03m -> 5 ghati 7.5 pala; dinamaan 10:19:00.
     assert ava["ishta_ghati"].startswith("05:07")
     assert ava["dinamaan"] == "10:19:00"
-
-
-def test_chandra_houses_count_from_moon_sign():
-    kundali = {
-        "planets": {
-            "Chandra": {"sign": "Dhanu"},
-            "Surya": {"sign": "Dhanu"},
-            "Shani": {"sign": "Makara"},
-            "Mangal": {"sign": "Vrischika"},
-        }
-    }
-    houses = _chandra_houses(kundali)
-    assert houses["1"]["sign"] == "Dhanu"
-    assert set(houses["1"]["planets"]) == {"Chandra", "Surya"}
-    assert houses["2"] == {"sign": "Makara", "planets": ["Shani"]}
-    assert houses["12"] == {"sign": "Vrischika", "planets": ["Mangal"]}
-    assert len(houses) == 12

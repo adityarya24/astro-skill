@@ -6,21 +6,14 @@ straight from a Python environment.
 
 ## Option A — Docker (recommended)
 
-There are two images. The [`Dockerfile`](../Dockerfile) at the repo root is
-the **default, slim** image: Python + dependencies + bundled fonts and
-ephemeris, no Chromium — it builds fast and stays small enough for registry
-build limits (e.g. Glama). Call `generate_pdf_report` with
-`renderer="reportlab"` there. [`Dockerfile.full`](../Dockerfile.full) adds
-Chromium/Playwright for the polished Devanagari HTML PDF renderer, at the cost
-of a 1GB+ image — build it explicitly with `docker build -f Dockerfile.full -t
-astro-skill .` for VPS/self-hosted deploys that need `renderer="html"`.
+The [`Dockerfile`](../Dockerfile) at the repo root builds a slim image:
+Python + dependencies + bundled fonts and ephemeris — it builds fast and
+stays small enough for registry build limits (e.g. Glama). `generate_pdf_report`
+uses the in-process ReportLab renderer.
 
 ```bash
-# Build (slim, default)
+# Build
 docker build -t astro-skill .
-
-# Build (full, with Chromium)
-docker build -f Dockerfile.full -t astro-skill .
 
 # Smoke-test the image (computes a reference kundali inside the container)
 docker run --rm --entrypoint python astro-skill -c \
@@ -46,7 +39,6 @@ docker run --rm -i \
 
 ```bash
 pip install -e ".[dev]"
-python -m playwright install chromium   # only if you need HTML/Chromium PDFs
 python -m services.astro_mcp            # start the MCP server (stdio)
 ```
 

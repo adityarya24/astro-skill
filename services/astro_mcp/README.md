@@ -25,12 +25,9 @@ Implemented, registered with the MCP server, and exercised by tests:
 - `calculate_compatibility` — Guna Milan compatibility via `astro/scripts/guna_milan.py`.
 - `calculate_panchang` — daily Panchang via `astro/scripts/panchang_calculator.py`.
 - `generate_report_json` — structured astrology draft JSON via `astro/scripts/report_generator.py`.
-- `generate_pdf_report` — formatted PDF via `astro/scripts/pdf_report.py`.
-  Accepts an optional `client_name` arg for the cover page.
-  Accepts `template="pandit_v1"` for the premium Pandit Report v1 HTML layout.
-  Accepts a `renderer` arg: `"html"` (default, Chromium via Playwright) for
-  polished Devanagari output, or `"reportlab"` for the legacy in-process
-  fallback when Chromium is not installed.
+- `generate_pdf_report` — formatted PDF via `astro/scripts/pdf_report.py`,
+  rendered by the in-process ReportLab backend. Accepts an optional
+  `client_name` arg for the cover page.
 
 ## Layout
 
@@ -96,21 +93,8 @@ the repo root. No env vars are required.
 
 ## PDF Renderer Dependency
 
-`generate_pdf_report` defaults to the HTML/Chromium pipeline, which uses
-Playwright. The Python package is listed in `pyproject.toml`, but the
-Chromium binary is a separate one-time install:
-
-```powershell
-.\.venv\Scripts\python.exe -m playwright install chromium
-```
-
-```bash
-./.venv/bin/python -m playwright install chromium
-```
-
-If Chromium is missing, calls with `renderer="html"` raise a clear
-`RuntimeError` with the install command. To skip Chromium entirely, pass
-`renderer="reportlab"` — that path needs no browser.
+`generate_pdf_report` renders through `reportlab`, an in-process Python
+package with no browser dependency, listed in `pyproject.toml`.
 
 ## Storage
 

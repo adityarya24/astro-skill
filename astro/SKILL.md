@@ -67,15 +67,10 @@ Use these after Phase 1 kundali JSON exists. Outputs are calculation-backed; kee
 ## Phase 4 Workflow
 
 1. Generate or load kundali JSON. Generate dasha JSON when the PDF should include a dasha timeline chart.
-2. Run `scripts/pdf_report.py --kundali-json <chart.json> --dasha-json <dasha.json> --panchang-json <panchang.json> --output output/pdf/<name>.pdf --renderer html`.
-   The default `--renderer html` uses Chromium via Playwright and is the
-   preferred path for Hindi/Devanagari polish. Use `--renderer reportlab` to
-   fall back to the legacy in-process renderer (lower-quality maatra
-   shaping, but no browser dependency).
-3. Install the browser once with `python -m playwright install chromium` if
-   the HTML renderer reports it is missing.
-4. Check the PDF text or rendered pages before sharing. The PDF includes a planet/house chart, planet table, dasha timeline, Panchang section, and safety notes when those inputs are present.
-5. Keep PDF content calculation-first. Treat it as a formatted working draft for astrologer/operator review.
+2. Run `scripts/pdf_report.py --kundali-json <chart.json> --dasha-json <dasha.json> --panchang-json <panchang.json> --output output/pdf/<name>.pdf`.
+   Rendering is in-process ReportLab — no browser dependency.
+3. Check the PDF text or rendered pages before sharing. The PDF includes a planet/house chart, planet table, dasha timeline, Panchang section, and safety notes when those inputs are present.
+4. Keep PDF content calculation-first. Treat it as a formatted working draft for astrologer/operator review.
 
 ## Command Examples
 
@@ -93,14 +88,6 @@ python scripts/pdf_report.py --kundali-json chart.json --dasha-json dasha.json -
 
 The calculator requires `pyswisseph` for Swiss Ephemeris. If it is missing, install the project dependencies or install `pyswisseph` directly. Do not silently approximate kundali positions without an ephemeris.
 
-PDF generation supports two renderers:
-
-- `html` (default, preferred) — uses `playwright` + a Chromium binary for
-  print-CSS-styled output with proper Devanagari shaping. Install the
-  browser once with `python -m playwright install chromium`. If Chromium is
-  missing the renderer raises a clear `RuntimeError` with the install
-  command.
-- `reportlab` (fallback) — uses `reportlab` in-process. No browser needed,
-  but Devanagari maatras are not perfectly shaped.
+PDF generation uses `reportlab` in-process — no browser dependency.
 
 PDF test extraction uses `pypdf` in the development environment.
