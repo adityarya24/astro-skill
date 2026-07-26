@@ -23,7 +23,6 @@ The repo is split so each layer can be reused on its own:
   the scripts directly from Python.
 - **`services/astro_mcp/`** — a generic stdio MCP server exposing the same
   calculations plus SQLite storage as 11 stable tools.
-- **`apps/`** — optional products built on top of the MCP server.
 - **`docs/`** — architecture, roadmap, deployment, and operations docs.
 
 ## Features
@@ -60,6 +59,21 @@ The repo is split so each layer can be reused on its own:
   renderer. Hindi/English, with a bundled Noto Sans Devanagari font.
 - **MCP server** — 11 tools over stdio, with SQLite-backed client/report storage,
   input validation, and traversal-safe report filenames.
+
+## Pro report tier
+
+This repo is the open **engine** — deterministic calculations, factual JSON, and
+a clean ReportLab PDF. On top of it there's a **Pro report tier**: an
+LLM-synthesized, pandit-grade *Janma Patrika* — bilingual narrative for every
+house, dasha and gochar; an honest chart-driven strength score; prioritized
+remedies; and a polished, print-ready design.
+
+The engine here is deterministic and yours to build on. The Pro tier is a
+separate hosted/licensed layer aimed at astrologers and platforms who want a
+finished, client-ready report.
+
+**Want the Pro report tier for your product, practice, or platform?**
+Reach out — **adityaryawork@gmail.com**.
 
 ## Install (PyPI)
 
