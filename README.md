@@ -6,8 +6,10 @@
 [![Astro Skill MCP server score](https://glama.ai/mcp/servers/adityarya24/astro-skill/badges/score.svg)](https://glama.ai/mcp/servers/adityarya24/astro-skill)
 
 Portable Vedic astrology engine, agent skill, and MCP server. Deterministic
-kundali, dasha, panchang, and yoga calculations with JSON and Hindi/English PDF
-reports — reusable by any agent or MCP-compatible client.
+kundali, dasha, panchang, gochar, yoga and guna-milan calculations, exposed as
+structured JSON and a factual Hindi/English PDF — reusable by any agent or
+MCP-compatible client. No API keys, no LLM required: every number comes from
+bundled Swiss Ephemeris data.
 
 <p align="center">
   <img src="docs/images/sample-lagna-chart.png" alt="North Indian lagna kundali chart" width="330">
