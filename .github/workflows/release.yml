@@ -78,6 +78,13 @@ jobs:
   publish-pypi:
     name: Publish to PyPI
     needs: release
+    # Only this PUBLIC repository may publish to PyPI. A copy of this workflow
+    # also lives in the private Pro repo, whose build contains the premium
+    # modules; without this guard a version tag pushed there would ship the
+    # premium tier to this public package, and a PyPI release cannot be undone.
+    # The condition is trivially true here — it is kept so the guard survives any
+    # future copy of this file between the two repositories.
+    if: github.repository == 'adityarya24/astro-skill'
     runs-on: ubuntu-latest
     environment:
       name: pypi
