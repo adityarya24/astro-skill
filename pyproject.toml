@@ -33,7 +33,7 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 dependencies = [
-    "mcp>=1.27.0",
+    "mcp>=1.27.0,<2.0",
     "pyswisseph>=2.10.3.2",
     "python-dateutil>=2.9.0",
     "reportlab>=4.5.1",
