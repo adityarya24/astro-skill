@@ -10,6 +10,7 @@
   <a href="https://pypi.org/project/astro-skill/"><img src="https://img.shields.io/pypi/v/astro-skill.svg?color=blue" alt="PyPI version"></a>
   <a href="https://pypi.org/project/astro-skill/"><img src="https://img.shields.io/pypi/pyversions/astro-skill.svg" alt="Python versions"></a>
   <a href="https://glama.ai/mcp/servers/adityarya24/astro-skill"><img src="https://glama.ai/mcp/servers/adityarya24/astro-skill/badges/score.svg" alt="Glama Score"></a>
+  <a href="https://m8ven.ai/mcp/adityarya24/astro-skill"><img src="https://m8ven.ai/badge/mcp/adityarya24/astro-skill?variant=verified" alt="M8ven Verified"></a>
   <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License">
 </p>
 
