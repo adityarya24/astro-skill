@@ -25,7 +25,7 @@ from mcp.server.stdio import stdio_server
 from .tools import TOOLS
 
 SERVER_NAME = "astro-mcp"
-SERVER_VERSION = "2.0.0"
+SERVER_VERSION = "2.0.1"
 
 
 def list_tool_names() -> list[str]:
@@ -161,7 +161,13 @@ _PROFILE_DB_PATH_PROPERTY = {
 
 # Every tool computes locally (Swiss Ephemeris + SQLite) — nothing calls out
 # to the network, hence openWorldHint=False across the board.
-_READ_ONLY = types.ToolAnnotations(readOnlyHint=True, openWorldHint=False)
+_READ_ONLY = types.ToolAnnotations(
+    readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=False
+)
+# Lookup handlers initialize the database/schema before querying it.
+_INITIALIZES_STORAGE = types.ToolAnnotations(
+    readOnlyHint=False, destructiveHint=False, idempotentHint=True, openWorldHint=False
+)
 _WRITES_REPORT_FILES = types.ToolAnnotations(
     readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False
 )
@@ -457,7 +463,7 @@ TOOL_DEFINITIONS: list[types.Tool] = [
             "required": ["query"],
             "additionalProperties": False,
         },
-        annotations=_READ_ONLY,
+        annotations=_INITIALIZES_STORAGE,
     ),
     types.Tool(
         name="list_client_reports",
@@ -479,7 +485,7 @@ TOOL_DEFINITIONS: list[types.Tool] = [
             "required": ["client_id"],
             "additionalProperties": False,
         },
-        annotations=_READ_ONLY,
+        annotations=_INITIALIZES_STORAGE,
     ),
 ]
 

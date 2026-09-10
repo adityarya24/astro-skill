@@ -6,6 +6,12 @@ and this project aims to follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-09-10
+
+- Declare all four MCP tool annotation hints explicitly.
+- Mark profile/report lookup tools as non-destructive, idempotent operations that
+  may initialize local storage rather than strictly read-only operations.
+
 ## [2.0.0] - 2026-07-26
 
 Open-core split: this repository is now the **lite** deterministic engine.
