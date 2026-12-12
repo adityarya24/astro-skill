@@ -11,7 +11,7 @@
   <a href="https://pypi.org/project/astro-skill/"><img src="https://img.shields.io/pypi/pyversions/astro-skill.svg" alt="Python versions"></a>
   <a href="https://glama.ai/mcp/servers/adityarya24/astro-skill"><img src="https://glama.ai/mcp/servers/adityarya24/astro-skill/badges/score.svg" alt="Glama Score"></a>
   <a href="https://m8ven.ai/mcp/adityarya24/astro-skill"><img src="https://m8ven.ai/badge/mcp/adityarya24/astro-skill?variant=verified" alt="M8ven Verified"></a>
-  <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License">
+  <img src="https://img.shields.io/badge/License-AGPL--3.0-blue.svg" alt="License">
 </p>
 
 <p align="center">
@@ -230,4 +230,6 @@ ruff check astro services scripts
 
 ## 📜 License
 
-MIT License © 2026 [Aditya Arya](https://github.com/adityarya24)
+Copyright © 2026 [Aditya Arya](https://github.com/adityarya24). Licensed under the [GNU Affero General Public License v3.0 or later](LICENSE) (AGPL-3.0-or-later).
+
+This project uses the [Swiss Ephemeris](https://www.astro.com/swisseph/) by Astrodienst AG (via [pyswisseph](https://github.com/astrorigin/pyswisseph)) and ships Swiss Ephemeris data files in `astro/ephe/`. Swiss Ephemeris is licensed under the AGPL (or the Swiss Ephemeris Professional License), which is why this project is AGPL. Earlier versions of this repository were wrongly labelled MIT; thanks to Alois Treindl for pointing it out.
