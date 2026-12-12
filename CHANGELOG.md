@@ -6,6 +6,13 @@ and this project aims to follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.0.2] - 2026-12-12
+
+- License corrected from MIT to AGPL-3.0-or-later. astro-skill depends on pyswisseph and ships
+  Swiss Ephemeris data files, both licensed under the AGPL, so the MIT label on earlier releases
+  (1.1.1, 2.0.0, 2.0.1) was wrong. Thanks to Alois Treindl (#23).
+- README credits Swiss Ephemeris by Astrodienst AG.
+
 ## [2.0.1] - 2026-09-10
 
 - Declare all four MCP tool annotation hints explicitly.

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "astro-skill"
-version = "2.0.1"
+version = "2.0.2"
 description = "Portable Vedic astrology engine, agent skill, and stdio MCP server (kundali, dasha, panchang, PDF reports)"
 readme = "README.md"
 requires-python = ">=3.11"

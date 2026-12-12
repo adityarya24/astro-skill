@@ -25,7 +25,7 @@ from mcp.server.stdio import stdio_server
 from .tools import TOOLS
 
 SERVER_NAME = "astro-mcp"
-SERVER_VERSION = "2.0.1"
+SERVER_VERSION = "2.0.2"
 
 
 def list_tool_names() -> list[str]:
